@@ -37,16 +37,16 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
-      - name: Build Hey Genda Dev.app (release, ad-hoc signed, sandboxed)
+      - name: Build Todelora Dev.app (release, ad-hoc signed, sandboxed)
         run: scripts/build-app.sh release
       - name: Smoke check (bundle, signature, entitlements, no production endpoints)
         run: |
-          codesign --display --entitlements - "build/Hey Genda Dev.app" | grep -q app-sandbox
-          scripts/check-environment.sh "build/Hey Genda Dev.app"
+          codesign --display --entitlements - "build/Todelora Dev.app" | grep -q app-sandbox
+          scripts/check-environment.sh "build/Todelora Dev.app"
       - uses: actions/upload-artifact@v7
         with:
           name: macos-dev-build
-          path: build/HeyGenda-Dev-macOS.zip
+          path: build/Todelora-Dev-macOS.zip
 
   ui-tests:
     # XCUITest on a GitHub-hosted Mac: the first launch on clean storage (Todo-first desktop spec T02, INST-03) and the

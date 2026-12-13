@@ -187,7 +187,7 @@ struct MacShell: View {
         case .todo: return "Search tasks"
         case .notes: return "Search notes"
         case .calendar: return "Search events"
-        default: return "Search Hey Genda"
+        default: return "Search Todelora"
         }
     }
 

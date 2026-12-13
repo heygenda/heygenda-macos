@@ -1,16 +1,16 @@
 #!/bin/sh
-# Builds "Hey Genda Dev.app" (DEV only) from the SwiftPM executable: Info.plist, icon, resources, sandbox
+# Builds "Todelora Dev.app" (DEV only) from the SwiftPM executable: Info.plist, icon, resources, sandbox
 # entitlements and an ad-hoc signature (no Developer ID is used or needed for local and CI DEV builds).
-# Usage: scripts/build-app.sh [debug|release]   Output: build/Hey Genda Dev.app and build/HeyGenda-Dev-macOS.zip
+# Usage: scripts/build-app.sh [debug|release]   Output: build/Todelora Dev.app and build/Todelora-Dev-macOS.zip
 set -eu
 cd "$(dirname "$0")/.."
 CONFIG="${1:-release}"
 swift build -c "$CONFIG" --product HeyGendaMac
 BIN="$(swift build -c "$CONFIG" --show-bin-path)"
-APP="build/Hey Genda Dev.app"
+APP="build/Todelora Dev.app"
 # SCREENSHOTS=1: an unsandboxed copy used only by scripts/screenshots.sh to write PNGs into the repository.
 ENTITLEMENTS="App/HeyGenda.entitlements"
-if [ "${SCREENSHOTS:-0}" = 1 ]; then APP="build/Hey Genda Dev Screenshots.app"; ENTITLEMENTS=""; fi
+if [ "${SCREENSHOTS:-0}" = 1 ]; then APP="build/Todelora Dev Screenshots.app"; ENTITLEMENTS=""; fi
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/HeyGendaMac" "$APP/Contents/MacOS/"
 # SwiftPM resource bundles (notes editor, brand images, GRDB privacy manifest)
@@ -26,6 +26,6 @@ else
 fi
 codesign --verify --deep --strict "$APP"
 if [ "${SCREENSHOTS:-0}" != 1 ]; then
-  (cd build && rm -f HeyGenda-Dev-macOS.zip && ditto -c -k --keepParent "Hey Genda Dev.app" HeyGenda-Dev-macOS.zip)
+  (cd build && rm -f Todelora-Dev-macOS.zip && ditto -c -k --keepParent "Todelora Dev.app" Todelora-Dev-macOS.zip)
 fi
 echo "Built $APP ($COMMIT)"
