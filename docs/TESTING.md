@@ -42,7 +42,7 @@ The devserver currently needs its planning ceilings set in code (see DELIVERY-NO
 
 ```sh
 scripts/build-app.sh release          # build, sandbox entitlements, ad-hoc sign, verify, zip
-scripts/check-environment.sh "build/Hey Genda Dev.app"   # DEV only: no production endpoints
+scripts/check-environment.sh "build/Todelora Dev.app"   # DEV only: no production endpoints
 scripts/screenshots.sh                # runs the app on fixtures for every screen and theme
 ```
 

@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Hey Genda Dev</string>
-  <key>CFBundleDisplayName</key><string>Hey Genda (Dev)</string>
+  <key>CFBundleName</key><string>Todelora Dev</string>
+  <key>CFBundleDisplayName</key><string>Todelora (Dev)</string>
   <key>CFBundleIdentifier</key><string>com.alondra1.mac.dev</string>
   <key>CFBundleExecutable</key><string>HeyGendaMac</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -14,9 +14,9 @@
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSSupportsAutomaticTermination</key><false/>
-  <key>NSContactsUsageDescription</key><string>Hey Genda shows and edits the contacts on this Mac. They stay in Contacts and are never uploaded.</string>
+  <key>NSContactsUsageDescription</key><string>Todelora shows and edits the contacts on this Mac. They stay in Contacts and are never uploaded.</string>
   <key>CFBundleURLTypes</key>
-  <array><dict><key>CFBundleURLName</key><string>com.alondra1.links</string><key>CFBundleURLSchemes</key><array><string>alondra1</string><string>heygenda</string><string>alondra1-dev</string></array></dict></array>
+  <array><dict><key>CFBundleURLName</key><string>com.alondra1.links</string><key>CFBundleURLSchemes</key><array><string>todelora</string><string>alondra1</string><string>heygenda</string><string>alondra1-dev</string></array></dict></array>
   <key>HeyGendaEnvironment</key><string>dev</string>
   <key>HeyGendaGitCommit</key><string>GIT_COMMIT</string>
 </dict>

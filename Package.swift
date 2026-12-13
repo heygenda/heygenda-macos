@@ -1,5 +1,5 @@
 // swift-tools-version:6.0
-// Hey Genda for Mac (DEV). Built with SwiftPM; scripts/build-app.sh wraps the executable into Hey Genda Dev.app.
+// Todelora for Mac (DEV). Built with SwiftPM; scripts/build-app.sh wraps the executable into Todelora Dev.app.
 import PackageDescription
 
 let package = Package(

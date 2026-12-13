@@ -1,6 +1,6 @@
 #!/bin/sh
 # DEV-only guard (like Android OPS-ENV-01): the app bundle must not contain production endpoints or keys.
-# Usage: scripts/check-environment.sh "build/Hey Genda Dev.app"
+# Usage: scripts/check-environment.sh "build/Todelora Dev.app"
 set -eu
 APP="$1"
 if grep -rIl -E 'config2?\.heygenda\.com|(^|[^.a-z0-9-])api\.heygenda\.com|-api\.heygenda\.com' "$APP" >/dev/null 2>&1 || \

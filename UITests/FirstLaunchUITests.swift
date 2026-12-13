@@ -26,7 +26,7 @@ final class FirstLaunchUITests: XCTestCase {
     func testAFirstLaunchIsTodoOnlyAndAsksWhichFeaturesToAdd() {
         let profile = "first-\(UUID().uuidString)"
         let app = launch(profile)
-        XCTAssertTrue(app.staticTexts["Welcome to Hey Genda"].waitForExistence(timeout: 30), "the first-run welcome")
+        XCTAssertTrue(app.staticTexts["Welcome to Todelora"].waitForExistence(timeout: 30), "the first-run welcome")
         XCTAssertTrue(app.staticTexts["Choose your features"].exists)
         let mail = app.checkBoxes["SetupMail"], notes = app.checkBoxes["SetupNotes"]
         XCTAssertTrue(mail.exists, "Mail option")
@@ -36,7 +36,7 @@ final class FirstLaunchUITests: XCTestCase {
 
         app.buttons["Start empty"].click()
 
-        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Hey Genda"]), "the welcome closes")
+        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Todelora"]), "the welcome closes")
         XCTAssertTrue(app.buttons["To-do"].waitForExistence(timeout: 10), "the To-do tab")
         // Compact chrome shows the two-tone text wordmark (D-029, AL1-SPEC-0026 BRAND-06).
         XCTAssertTrue(app.descendants(matching: .any)["wordmark"].firstMatch.exists, "the wordmark in the header")
@@ -47,7 +47,7 @@ final class FirstLaunchUITests: XCTestCase {
         app.terminate()
         let again = launch(profile)
         XCTAssertTrue(again.buttons["To-do"].waitForExistence(timeout: 30))
-        XCTAssertFalse(again.staticTexts["Welcome to Hey Genda"].exists, "asked only once")
+        XCTAssertFalse(again.staticTexts["Welcome to Todelora"].exists, "asked only once")
         XCTAssertFalse(again.buttons["Mail"].exists)
         XCTAssertFalse(again.buttons["Notes"].exists)
         again.terminate()
@@ -63,7 +63,7 @@ final class FirstLaunchUITests: XCTestCase {
 
         app.buttons["Start empty"].click()
 
-        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Hey Genda"]), "the welcome closes")
+        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Todelora"]), "the welcome closes")
         XCTAssertTrue(app.buttons["Notes"].waitForExistence(timeout: 10), "the Notes tab")
         XCTAssertTrue(app.buttons["To-do"].exists)
         XCTAssertFalse(app.buttons["Mail"].exists)
@@ -82,7 +82,7 @@ final class FirstLaunchUITests: XCTestCase {
         let app = launch(profile)
         XCTAssertTrue(app.buttons["Start empty"].waitForExistence(timeout: 30))
         app.buttons["Start empty"].click()
-        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Hey Genda"]), "the welcome closes")
+        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Todelora"]), "the welcome closes")
         let row = { (key: String) in app.descendants(matching: .any).matching(identifier: "nav-view-\(key)").firstMatch }
         for key in ["myday", "important", "planned"] { XCTAssertTrue(row(key).waitForExistence(timeout: 10), key) }
         XCTAssertFalse(row("upcoming").exists, "Upcoming waits under More views")
@@ -107,7 +107,7 @@ final class FirstLaunchUITests: XCTestCase {
         let app = launch(profile)
         XCTAssertTrue(app.buttons["Start empty"].waitForExistence(timeout: 30))
         app.buttons["Start empty"].click()
-        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Hey Genda"]), "the welcome closes")
+        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Todelora"]), "the welcome closes")
         let planned = app.descendants(matching: .any).matching(identifier: "nav-view-planned").firstMatch
         XCTAssertTrue(planned.waitForExistence(timeout: 10))
         planned.click()
@@ -130,7 +130,7 @@ final class FirstLaunchUITests: XCTestCase {
         let app = launch(profile)
         XCTAssertTrue(app.buttons["Start empty"].waitForExistence(timeout: 30))
         app.buttons["Start empty"].click()
-        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Hey Genda"]), "the welcome closes")
+        XCTAssertTrue(waitGone(app.staticTexts["Welcome to Todelora"]), "the welcome closes")
         XCTAssertTrue(app.buttons["To-do"].waitForExistence(timeout: 10))
 
         app.open(URL(string: "heygenda://note/0123456789abcdef0123456789abcdef")!)

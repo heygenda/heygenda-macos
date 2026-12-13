@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/images/heygenda-logo-512.png" alt="Hey Genda logo" width="128"></p>
+<p align="center"><img src="docs/images/heygenda-logo-512.png" alt="Todelora logo" width="128"></p>
 
-# Hey Genda for Mac (DEV)
+# Todelora for Mac (DEV)
 
 [![ci](https://github.com/todelora/heygenda-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/todelora/heygenda-macos/actions/workflows/ci.yml)
 
-Native macOS client of Hey Genda with the layout of the Windows app: To-do, Calendar, Contacts, Search, Tags,
+Native macOS client of Todelora with the layout of the Windows app: To-do, Calendar, Contacts, Search, Tags,
 Settings and Plan for me, local first with optional Cloud Sync. Notes (the shared rich editor) and Mail are optional
 modules: off on a new install, chosen on the welcome screen or in Settings → Features. **Development and test version
 only**: no production deployment, no App Store.
@@ -24,7 +24,7 @@ are not available on Apple yet (owner decision required).
 ## Quick start
 
 ```sh
-swift build && swift run HeyGendaMac               # or: scripts/build-app.sh && open "build/Hey Genda Dev.app"
+swift build && swift run HeyGendaMac               # or: scripts/build-app.sh && open "build/Todelora Dev.app"
 HEYGENDA_FIXTURES=1 swift run HeyGendaMac          # try it on synthetic data
 cd HeyGendaKit && swift test                       # unit tests
 ```
@@ -44,9 +44,9 @@ Requirements: macOS 14+, Swift 6 toolchain (Command Line Tools are enough). Deta
 
 ## Related repositories
 
-[heygenda-ios](https://github.com/todelora/heygenda-ios) · [heygenda-windows](https://github.com/todelora/heygenda-windows) (reference client) ·
-[heygenda-android](https://github.com/todelora/heygenda-android) · [heygenda-backend](https://github.com/todelora/heygenda-backend) (API and contract) ·
-[heygenda-www](https://github.com/todelora/heygenda-www)
+[heygenda-ios](https://github.com/todelora/heygenda-ios) · [heygenda-windows](https://github.com/todelora/windows) (reference client) ·
+[heygenda-android](https://github.com/todelora/android) · [heygenda-backend](https://github.com/todelora/backend) (API and contract) ·
+[heygenda-www](https://github.com/todelora/www)
 
 ## License
 

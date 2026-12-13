@@ -122,7 +122,7 @@ struct HeyGendaMacApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("Hey Genda", id: "main") {
+        WindowGroup("Todelora", id: "main") {
             Group {
                 MacShell(contacts: contacts)
             }
