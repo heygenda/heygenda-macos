@@ -182,6 +182,12 @@ struct AppCommands: Commands {
             Button("Complete") { if let id = shell.taskSelection, let t = model.task(id) { model.complete(t) } }.keyboardShortcut(.return, modifiers: .command)
             Button("Mark Important") { if let id = shell.taskSelection { model.workspace.toggleImportant(id) } }.keyboardShortcut("i", modifiers: [.command, .shift])
             Button("Add to My Day") { if let id = shell.taskSelection { model.workspace.toggleMyDay(id) } }.keyboardShortcut("t", modifiers: [.command, .shift])
+            // Keyboard alternative to dragging a task to another day in Planned (AL1-SPEC-0024 §6.1): the selected task's
+            // due date by one day, keeping its time; Undo restores it.
+            Button("Move to Previous Day") { if let id = shell.taskSelection { model.reschedule(id, byDays: -1) } }
+                .keyboardShortcut(.leftArrow, modifiers: [.command, .option])
+            Button("Move to Next Day") { if let id = shell.taskSelection { model.reschedule(id, byDays: 1) } }
+                .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
             Divider()
             Button("Undo Last Action") { model.undo?.undo(); model.undo = nil }.keyboardShortcut("z", modifiers: [.command, .option])
         }
