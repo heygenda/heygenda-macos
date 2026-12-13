@@ -59,6 +59,21 @@ Plan for me requests now say `ios` or `macos` (`platform`, accepted since heygen
 Still open: the signed-in Plan for me check on DEV (BL-020, needs a DEV test sign-in path, BL-024), signed distribution and notarisation (paid, CTRL13-02), the iOS
 app-switcher content option (CTRL13-05, product decision), store submission (owner).
 
+## Store billing, client side (2026-12-13, AL1-SPEC-0002)
+
+Highest-priority `ready` specification for Apple (D-036 authorizes DEV and sandbox work). Client side only; nothing
+is sold. Details: [FEATURE-MAP.md](FEATURE-MAP.md) CLOUD-STORE-01.
+
+- **Done:** product identifiers and subscription groups, annual-first offers (D-033), purchase eligibility from the
+  server's entitlements (owner only, plan fits the space, no second plan), account binding with `appAccountToken`,
+  StoreKit 2 purchase/updates/restore/manage, transactions finished only after the server's final answer.
+- **Off by default:** only `HEYGENDA_STORE_BILLING=sandbox` in a DEV, non-demo run turns it on; production builds and
+  screenshots are unchanged.
+- **Blocked (owner and backend):** App Store Connect products with these identifiers (owner, D-024/D-036: no
+  submission or live payments); a heygenda-backend endpoint that verifies the JWS with the App Store Server API,
+  binds it to the account and space, and takes App Store Server Notifications V2 (renewal, refund, revocation). Until it
+  exists `ServerStoreVerifier` reports not ready and no purchase is offered.
+
 ## Evidence
 
 | Check | Result | Where |
