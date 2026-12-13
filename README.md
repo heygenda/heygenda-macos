@@ -2,7 +2,7 @@
 
 # Hey Genda for Mac (DEV)
 
-[![ci](https://github.com/heygenda/heygenda-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/heygenda/heygenda-macos/actions/workflows/ci.yml)
+[![ci](https://github.com/todelora/heygenda-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/todelora/heygenda-macos/actions/workflows/ci.yml)
 
 Native macOS client of Hey Genda with the layout of the Windows app: To-do, Calendar, Contacts, Search, Tags,
 Settings and Plan for me, local first with optional Cloud Sync. Notes (the shared rich editor) and Mail are optional
@@ -40,13 +40,13 @@ Requirements: macOS 14+, Swift 6 toolchain (Command Line Tools are enough). Deta
 ## Shared code
 
 `HeyGendaKit/` (core and shared SwiftUI) is the canonical copy and is mirrored unchanged into
-[heygenda-ios](https://github.com/heygenda/heygenda-ios) (`scripts/sync-kit.sh`).
+[heygenda-ios](https://github.com/todelora/heygenda-ios) (`scripts/sync-kit.sh`).
 
 ## Related repositories
 
-[heygenda-ios](https://github.com/heygenda/heygenda-ios) · [heygenda-windows](https://github.com/heygenda/heygenda-windows) (reference client) ·
-[heygenda-android](https://github.com/heygenda/heygenda-android) · [heygenda-backend](https://github.com/heygenda/heygenda-backend) (API and contract) ·
-[heygenda-www](https://github.com/heygenda/heygenda-www)
+[heygenda-ios](https://github.com/todelora/heygenda-ios) · [heygenda-windows](https://github.com/todelora/heygenda-windows) (reference client) ·
+[heygenda-android](https://github.com/todelora/heygenda-android) · [heygenda-backend](https://github.com/todelora/heygenda-backend) (API and contract) ·
+[heygenda-www](https://github.com/todelora/heygenda-www)
 
 ## License
 
