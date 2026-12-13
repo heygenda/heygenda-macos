@@ -1,10 +1,10 @@
 # Architecture: Todelora Apple clients
 
-The Mac app (this repository) and the iPhone app ([heygenda-ios](https://github.com/todelora/heygenda-ios)) share
+The Mac app (this repository) and the iPhone app ([todelora/ios](https://github.com/todelora/ios)) share
 one Swift package, `HeyGendaKit`. Only the thin platform shells differ.
 
 ```
-heygenda-macos/                        heygenda-ios/
+macos/                                 ios/
 ├─ HeyGendaKit/  (canonical)  ──►    ├─ HeyGendaKit/  (mirror, identical; CI compares the content hash)
 ├─ Sources/HeyGendaMac/  AppKit shell├─ App/  UIKit shell (PhoneRoot, BGTask, notifications)
 ├─ App/ Info.plist, entitlements     ├─ UITests/  XCUITest (functional + screenshots)
@@ -12,7 +12,7 @@ heygenda-macos/                        heygenda-ios/
 ```
 
 Mirroring keeps each repository self-contained and buildable offline. `scripts/sync-kit.sh` (here) copies the package;
-`scripts/kit-hash.sh` gives the same content hash in both repositories, and heygenda-ios CI fails when they differ.
+`scripts/kit-hash.sh` gives the same content hash in both repositories, and todelora/ios CI fails when they differ.
 
 ## Layers
 

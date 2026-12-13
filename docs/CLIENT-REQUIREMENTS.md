@@ -13,7 +13,7 @@ First DEV delivery 2026-11-29: see [FEATURE-MAP.md](FEATURE-MAP.md) and [DELIVER
 | Local storage | SQLite (GRDB 7) with an outbox, one database per account partition |
 | Credentials | Keychain |
 | Background sync | While the app runs (macOS); no background agent |
-| Shared code | `HeyGendaKit` (also used by heygenda-ios) |
+| Shared code | `HeyGendaKit` (also used by todelora/ios) |
 
 ## Shared rules
 

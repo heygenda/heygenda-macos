@@ -79,7 +79,7 @@ Never commit a set that was not looked at.
 Local gate (pre-commit and pre-push): `git config core.hooksPath .githooks` once; then stage the change and run
 `python3 -I tools/quality_gate.py`. It runs the gate's tool tests, the design lint, the brand pins, the Mac build and the
 HeyGendaKit tests on exactly the staged tree and writes `.ui-quality/report.*`; the hooks refuse a UI-affecting commit
-or push without a passing report for that tree. The XCUITests and the visual comparison are CI-only (`ui-gate.json`). heygenda-ios mirrors HeyGendaKit, `design/` and `tools/` and runs the same gate on its
+or push without a passing report for that tree. The XCUITests and the visual comparison are CI-only (`ui-gate.json`). todelora/ios mirrors HeyGendaKit, `design/` and `tools/` and runs the same gate on its
 iPhone set.
 
 ## CI

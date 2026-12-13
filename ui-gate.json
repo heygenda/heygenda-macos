@@ -1,6 +1,6 @@
 {
   "$comment": "UI quality gate of the Mac app (AL1-SPEC-0014 §10; tools/quality_gate.py, the same file as in every app repository). Prerequisites: Swift 6 toolchain (Command Line Tools are enough), Python 3. CI (jobs test, ui-gate, ui-tests and ui-visual) runs the same checks on the exact commit.",
-  "repository": "heygenda-macos",
+  "repository": "macos",
   "designVersionFile": "design/DESIGN_SYSTEM_VERSION",
   "uiPaths": ["HeyGendaKit/Sources/HeyGendaUI/", "Sources/HeyGendaMac/", "UITests/", "App/", "docs/screenshots/macos/",
               "design/", "tools/", "scripts/screenshots.sh", "project.yml", "Package.swift", "HeyGendaKit/Package.swift", "ui-gate.json"],

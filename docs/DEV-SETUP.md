@@ -3,7 +3,7 @@
 Requirements: macOS 14 or later with the Xcode Command Line Tools (Swift 6.0+). Xcode is optional for the Mac app.
 
 ```sh
-git clone git@github.com:todelora/heygenda-macos.git && cd heygenda-macos
+git clone git@github.com:todelora/macos.git && cd macos
 swift build                          # debug build of the app and HeyGendaKit (fetches GRDB 7.5.0)
 swift run HeyGendaMac                # run without bundling (resources load from the build folder)
 scripts/build-app.sh                 # build/Todelora Dev.app (release, sandboxed, ad-hoc signed) and a zip
@@ -30,11 +30,11 @@ Support/Alondra1 Dev` (sandboxed build) or `~/Library/Application Support/Alondr
 
 ## Shared package
 
-`HeyGendaKit/` is the canonical copy. After changing it, mirror it into a sibling heygenda-ios clone and commit
+`HeyGendaKit/` is the canonical copy. After changing it, mirror it into a sibling todelora/ios clone and commit
 there too:
 
 ```sh
-scripts/sync-kit.sh ../heygenda-ios && scripts/kit-hash.sh
+scripts/sync-kit.sh ../ios && scripts/kit-hash.sh
 ```
 
 The notes editor bundle in `HeyGendaKit/Sources/HeyGendaUI/Resources/notes-editor` comes from heygenda-backend
