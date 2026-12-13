@@ -59,6 +59,27 @@ Plan for me requests now say `ios` or `macos` (`platform`, accepted since heygen
 Still open: the signed-in Plan for me check on DEV (BL-020, needs a DEV test sign-in path, BL-024), signed distribution and notarisation (paid, CTRL13-02), the iOS
 app-switcher content option (CTRL13-05, product decision), store submission (owner).
 
+## Todelora rebranding (2026-12-13, AL1-SPEC-0028 R03/R06, DEV)
+
+Run on the owner's Mac (heygenda-strategy `11-planning/rebranding/TODELORA_NAMING_MAP.md`).
+
+- **Done:** the product name the user sees is Todelora (Todelora Dev / "Todelora (Dev)" for this build): window,
+  menus, settings, welcome, reminders, errors, permission texts, the app bundle `build/Todelora Dev.app` and
+  `Todelora-Dev-macOS.zip`. Wordmark per D-040: one word, "Tode" in the primary text token, "lora" in the accent
+  token, accessible name "Todelora" (`WordmarkTests`). Links `todelora://` open invitations and task/note links;
+  `heygenda://` and the earlier schemes stay as aliases; `app.todelora.dev` join links are accepted next to the old
+  hosts. App Store product identifiers are `com.todelora.subscription.*` (none was ever created under the old name).
+  Links to renamed repositories point at `todelora/<component>`. Screenshots regenerated in CI and reviewed: all 30
+  changed only in the header (wordmark and tab positions) plus the screens whose text changed (About, Account,
+  Features, Mail, the search placeholder).
+- **Kept (naming map "Keep"):** bundle ids `com.alondra1.mac.dev` / `com.alondra1.ios.dev`, data folders, Keychain
+  service, database file, preference keys, `HEYGENDA_*` launch variables, `HeyGenda*` code and target names, the
+  `heygenda.dev` website and API hosts (the `todelora.dev` endpoints are not live yet).
+- **Pending:** the repository names `heygenda-macos` / `heygenda-ios` (owner renames them to `todelora/macos` and
+  `todelora/ios` in GitHub; links then follow); the shared notes editor's two strings (heygenda-backend
+  `contract/notes-editor`, R05); `todelora.dev` website and API (R04/R05); the legacy-brand scanner treating
+  "Hey Genda" as retired (strategy `scripts/legacy_brand_scan.py`, R11).
+
 ## Store billing, client side (2026-12-13, AL1-SPEC-0002)
 
 Highest-priority `ready` specification for Apple (D-036 authorizes DEV and sandbox work). Client side only; nothing
