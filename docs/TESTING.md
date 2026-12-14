@@ -27,7 +27,9 @@ conflict, rename (owner only; a participant gets 403; a rename started from an o
 activity (owner reads it in plain language; a participant gets 403), a queued offline tick, mute, email preferences,
 roles, leave and delete. `DevServerMigrationTests`
 (HeyGendaAppModelTests) runs the guest-to-account scenarios MIG-01/03/04/09/12 on the real app model with two
-accounts.
+accounts. `DevServerSpacesTests` (CLOUD-SPACE-01) creates a Family space for a disposable account
+(`POST /v1/tenants`, paid plan from `-grant-paid`), merges guest data into the Personal space only (MIG-10), switches
+spaces, checks each space's cloud copy holds only its own tasks, and that a restart reopens the last space.
 
 ```sh
 # in heygenda-backend (read-only use; build output outside the repository)
@@ -38,7 +40,7 @@ HEYGENDA_DEVSERVER_URL=http://127.0.0.1:18080 HEYGENDA_DEVSERVER_DIR=/tmp/a1dev 
 ```
 
 The devserver currently needs its planning ceilings set in code (see DELIVERY-NOTES, backend requests). Last run 2026-12-10: both **passed** (67.8 s and 135.6 s). 2026-12-14 (rename and activity added): `sharedListsBetweenTwoAccounts` **passed** (0.2 s) against the
-backend at 6142988. Earlier run
+backend at 6142988. 2026-12-14 (spaces): `DevServerSpacesTests` **passed** (2.8 s) against the backend at 6142988. Earlier run
 2026-11-28: **passed** in 70.5 s (it waits 61 s between the two sign-ins because of the per-address rate limit).
 
 ## App checks
