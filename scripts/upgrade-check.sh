@@ -102,7 +102,7 @@ run_app() { # bin png
   [ -s "$2" ] || fail "no window captured: $2"
 }
 db_counts() { # what is in the database, independent of the app code
-  DB="$(find "$DATA" -name alondra1.sqlite | head -1)"; [ -n "$DB" ] || fail "no alondra1.sqlite under $DATA"
+  DB="$(find "$DATA" -name "*.sqlite" | head -1)"; [ -n "$DB" ] || fail "no database (*.sqlite) under $DATA"
   sqlite3 "$DB" "PRAGMA integrity_check; SELECT 'records', count(*) FROM records; SELECT 'completions', count(*) FROM completions; SELECT 'blobs', count(*) FROM blobs;" | tr '|' ' '
 }
 
