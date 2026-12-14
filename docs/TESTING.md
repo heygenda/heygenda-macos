@@ -51,6 +51,35 @@ image is missing). Manual checks done on the Mac build: module tabs and shortcut
 editing (steps, dates, repeat, reminders, list, tags, files), drag a task to a list, notes editor typing and saving,
 calendar month/agenda, Settings pages.
 
+## Upgrade over an existing install (AL1-SPEC-0028 Tests)
+
+```sh
+scripts/upgrade-check.sh [old-commit]   # default c77e93b, the last build named "Hey Genda Dev.app"; about 7 minutes
+```
+
+Exports the old commit with `git archive` into a temporary folder and builds its app. The script then writes local
+data with that commit's own code (`Fixtures.seed` and changed settings, through a small probe built against that
+commit's HeyGendaKit) and starts the old app on the data. After that it starts the current app on the same data and
+reads it back with the current code. It passes only if every group, list, task, note, tag, tag link and event (the full
+stored JSON), the device settings (theme, first weekday, 24-hour clock, background, onboarding, chosen features) and
+the database row counts are unchanged and `PRAGMA integrity_check` is `ok`. It also checks that the release identity
+did not change: bundle id `com.alondra1.mac.dev` (the sandbox container), the entitlements, the data folder
+`Alondra1 Dev` and the Keychain service. Both apps run as the unsandboxed debug binary with the existing UI-test hook
+`HEYGENDA_PROFILE` (data in `$TMPDIR/heygenda-uitest-upgrade-check`, in-memory secrets) and `HEYGENDA_SCREENSHOT` (the
+app captures its window and quits). Nothing touches the user's data or Keychain. The dumps and the two window captures
+stay in the printed evidence folder.
+
+What it proves: the current code opens a database, its files and settings written by the pre-rename build, and keeps
+them, including the schema migrations on the way. An installed app finds them in the same place because the bundle id,
+container, folder and Keychain service are unchanged. What it does not prove: a real sandboxed `.app` replaced in
+`/Applications` (local checks never run the sandboxed app on the user's container), Keychain items of a signed-in
+account (secrets are in memory here), and sync state against a server.
+
+Last run 2026-12-14 (macOS 15.6, Swift 6.1.2), old `c77e93b` to new `cc53c52`: **PASS**. 14 tasks, 5 lists, 1 group,
+4 notes, 5 tags, 8 tag links and 6 events, plus settings Light, Monday, 24-hour clock, no background, notes on and mail
+off. All were identical after the update (records 45, completions 1, blobs 2). The old window shows "Hey Genda", the
+new one "Todelora", with the same My Day.
+
 ## UI quality gate (AL1-SPEC-0014)
 
 HeyGendaKit pins design system 1.0.0 in `design/` (tokens copied from heygenda-strategy `design-system/tokens`,
