@@ -108,10 +108,11 @@ struct MacShell: View {
     func header(_ p: Palette) -> some View {
         HStack(spacing: 6) {
             HStack(spacing: 8) {
-                // Compact chrome shows the two-tone wordmark only (D-029); the bird is the Dock icon and the welcome.
-                Wordmark(size: 17)
+                // Compact chrome shows the lowercase two-tone wordmark only (D-046); the leaves are the Dock icon,
+                // the welcome and About.
+                Wordmark()
                 if !LaunchOptions.current.store {
-                    Text("Dev").font(.caption).fixedSize().padding(.horizontal, 6).padding(.vertical, 2)
+                    Text("Dev").font(.app(.caption)).fixedSize().padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(p.selected)).foregroundStyle(p.accent)
                         .accessibilityLabel("Development version")
                 }
