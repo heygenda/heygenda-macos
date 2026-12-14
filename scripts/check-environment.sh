@@ -3,9 +3,9 @@
 # Usage: scripts/check-environment.sh "build/Todelora Dev.app"
 set -eu
 APP="$1"
-if grep -rIl -E 'config2?\.heygenda\.com|(^|[^.a-z0-9-])api\.heygenda\.com|-api\.heygenda\.com' "$APP" >/dev/null 2>&1 || \
-   strings -a "$APP/Contents/MacOS/HeyGendaMac" | grep -E 'config2?\.heygenda\.com|https://([a-z0-9-]+-)?api\.heygenda\.com' >/dev/null; then
+if grep -rIl -E 'config2?\.(heygenda|todelora)\.com|(^|[^.a-z0-9-])api\.(heygenda|todelora)\.com|-api\.(heygenda|todelora)\.com' "$APP" >/dev/null 2>&1 || \
+   strings -a "$APP/Contents/MacOS/HeyGendaMac" | grep -E 'config2?\.(heygenda|todelora)\.com|https://([a-z0-9-]+-)?api\.(heygenda|todelora)\.com' >/dev/null; then
   echo "Production endpoint found in a DEV build" >&2; exit 1
 fi
-strings -a "$APP/Contents/MacOS/HeyGendaMac" | grep -q 'config.heygenda.dev' || { echo "Dev discovery source missing" >&2; exit 1; }
+strings -a "$APP/Contents/MacOS/HeyGendaMac" | grep -q 'config.todelora.dev' || { echo "Dev discovery source missing" >&2; exit 1; }
 echo "Environment check passed: dev only"
