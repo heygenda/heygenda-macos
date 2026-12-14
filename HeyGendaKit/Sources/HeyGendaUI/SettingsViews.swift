@@ -309,7 +309,7 @@ struct SpaceSwitcherSection: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .disabled(model.switchingSpace || active)
+                .disabled(model.switchingSpace)
                 .accessibilityAddTraits(active ? .isSelected : [])
                 .accessibilityIdentifier("space-\(space.type)-\(space.id)")
             }
