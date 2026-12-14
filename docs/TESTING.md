@@ -23,7 +23,9 @@ skipped when its environment is not set).
 `.invalid` addresses for sign-in, and the devserver writes codes to `codes.json` instead of sending mail) on the backend's
 own devserver and checks convergence, conflicts, completion history, deletes and logout. `sharedListsBetweenTwoAccounts`
 uses two disposable accounts for shared lists: invite (token from `codes.json`), preview, join, ticks, comments, an edit
-conflict, a queued offline tick, mute, email preferences, roles, leave and delete. `DevServerMigrationTests`
+conflict, rename (owner only; a participant gets 403; a rename started from an old name is refused without overwriting),
+activity (owner reads it in plain language; a participant gets 403), a queued offline tick, mute, email preferences,
+roles, leave and delete. `DevServerMigrationTests`
 (HeyGendaAppModelTests) runs the guest-to-account scenarios MIG-01/03/04/09/12 on the real app model with two
 accounts.
 
@@ -35,7 +37,8 @@ go build -o /tmp/devserver ./cmd/devserver
 HEYGENDA_DEVSERVER_URL=http://127.0.0.1:18080 HEYGENDA_DEVSERVER_DIR=/tmp/a1dev swift test --filter DevServer
 ```
 
-The devserver currently needs its planning ceilings set in code (see DELIVERY-NOTES, backend requests). Last run 2026-12-10: both **passed** (67.8 s and 135.6 s). Earlier run
+The devserver currently needs its planning ceilings set in code (see DELIVERY-NOTES, backend requests). Last run 2026-12-10: both **passed** (67.8 s and 135.6 s). 2026-12-14 (rename and activity added): `sharedListsBetweenTwoAccounts` **passed** (0.2 s) against the
+backend at 6142988. Earlier run
 2026-11-28: **passed** in 70.5 s (it waits 61 s between the two sign-ins because of the per-address rate limit).
 
 ## App checks
