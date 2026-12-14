@@ -35,7 +35,8 @@ Requirements: macOS 14+, Swift 6 toolchain (Command Line Tools are enough). Deta
 
 [Architecture](docs/ARCHITECTURE.md) · [Feature map](docs/FEATURE-MAP.md) · [UI design](docs/UI-DESIGN.md) ·
 [Development setup](docs/DEV-SETUP.md) · [Testing](docs/TESTING.md) · [Delivery notes](docs/DELIVERY-NOTES.md) ·
-[Screenshots](docs/SCREENSHOTS.md) · [Client requirements](docs/CLIENT-REQUIREMENTS.md)
+[Screenshots](docs/SCREENSHOTS.md) · [Client requirements](docs/CLIENT-REQUIREMENTS.md) ·
+[App Store listing draft](docs/store/LISTING.md)
 
 ## Shared code
 
@@ -47,6 +48,11 @@ Requirements: macOS 14+, Swift 6 toolchain (Command Line Tools are enough). Deta
 [todelora/ios](https://github.com/todelora/ios) · [heygenda-windows](https://github.com/todelora/windows) (reference client) ·
 [heygenda-android](https://github.com/todelora/android) · [heygenda-backend](https://github.com/todelora/backend) (API and contract) ·
 [heygenda-www](https://github.com/todelora/www)
+
+## Contributing and security
+
+Build, test and commit rules: [CONTRIBUTING.md](CONTRIBUTING.md) (bug reports and suggestions are welcome as issues;
+outside pull requests are not accepted at the moment). Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
 
 ## License
 
