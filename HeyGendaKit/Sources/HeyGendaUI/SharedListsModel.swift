@@ -186,9 +186,10 @@ public final class SharedListsModel {
 
     /// Renames the list (owner, online). On success the new name shows in the navigation and on the list at once;
     /// when someone renamed it meanwhile, their name is shown and nothing is overwritten.
-    public func rename(_ list: SharedList, to name: String) async -> Bool {
+    /// `from`: the name the person started editing (defaults to the list's name on this device).
+    public func rename(_ list: SharedList, from base: String? = nil, to name: String) async -> Bool {
         var renamed: SharedList?
-        await run { renamed = try await $0.rename(list.id, from: list.name, to: name) }
+        await run { renamed = try await $0.rename(list.id, from: base ?? list.name, to: name) }
         if let r = repo() {
             lists = await r.cachedLists()
             if copies[list.id] != nil { copies[list.id] = await r.cached(list.id) }

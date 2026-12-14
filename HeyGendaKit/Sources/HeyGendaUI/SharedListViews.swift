@@ -645,11 +645,13 @@ struct SharedRenameSheet: View {
     @Environment(\.dismiss) var dismiss
     let list: SharedList
     @State private var name = ""
+    /// The name the person started from; after a conflict, the name someone else chose.
+    @State private var base = ""
     @State private var saving = false
 
     var body: some View {
         let problem = SharedListRules.nameProblem(name)
-        let unchanged = name.trimmingCharacters(in: .whitespacesAndNewlines) == list.name
+        let unchanged = name.trimmingCharacters(in: .whitespacesAndNewlines) == base
         SharedSheetFrame("Rename list") {
             Form {
                 Section {
@@ -669,15 +671,18 @@ struct SharedRenameSheet: View {
                 }
             }
             .formStyle(.grouped)
-            .onAppear { name = list.name }
+            .onAppear { name = list.name; base = list.name }
         }
     }
 
     func save() {
         Task {
             saving = true
-            if await model.shared.rename(list, to: name) { dismiss() } else if let current = model.shared.list(list.id), current.name != list.name {
-                name = current.name // someone renamed it meanwhile: show their name to start from
+            if await model.shared.rename(list, from: base, to: name) {
+                dismiss()
+            } else if let current = model.shared.list(list.id)?.name, current != base {
+                base = current // someone renamed it meanwhile: start again from their name
+                name = current
             }
             saving = false
         }
