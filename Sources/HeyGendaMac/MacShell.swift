@@ -67,7 +67,6 @@ struct MacShell: View {
                 .padding(.bottom, 10)
         }
         .background(WorkspaceBackground(enabled: model.showBackground))
-        .accessibilityElement(children: .contain).accessibilityLabel("Todelora")
         .overlay(alignment: .bottom) { UndoBar().frame(maxWidth: 520) }
         .environment(\.palette, p)
         .preferredColorScheme(model.theme.colorScheme)
@@ -229,9 +228,7 @@ struct TodoModule: View {
 
     var body: some View {
         HSplitView {
-            // Each pane is named for VoiceOver (accessibility audit: a group without description, SET-ACC-01).
             Panel { sidebar }
-                .accessibilityElement(children: .contain).accessibilityLabel("Lists")
                 .frame(minWidth: 200, idealWidth: 248, maxWidth: 360)
                 .padding(.trailing, 4)
                 .background(SplitMemory(model: model, panels: [.todoSidebar])) // the width is kept across restarts
@@ -243,12 +240,10 @@ struct TodoModule: View {
                     TaskListView(source: shell.source, selection: Binding(get: { shell.taskSelection }, set: { shell.taskSelection = $0 }), compact: false)
                 }
             }
-            .accessibilityElement(children: .contain).accessibilityLabel(shell.source == .view(.planned) ? "Planned" : "Tasks")
             .frame(minWidth: 420)
             .padding(.horizontal, 4)
             if shell.taskSelection != nil {
                 Panel { TaskDetailView(taskId: shell.taskSelection ?? "").id(shell.taskSelection) }
-                    .accessibilityElement(children: .contain).accessibilityLabel("Task details")
                     .frame(minWidth: 320, idealWidth: 380, maxWidth: 520)
                     .padding(.leading, 4)
             }
