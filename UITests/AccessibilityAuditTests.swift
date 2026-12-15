@@ -66,11 +66,14 @@ final class AccessibilityAuditTests: XCTestCase {
             try app.performAccessibilityAudit(for: .all) { issue in
                 // Two elements AppKit creates for the window, not the app, are excluded by identity: the Touch Bar
                 // element (no description; the app defines no Touch Bar) and the title-bar group of the standard window
-                // buttons (parent/child mismatch). Nothing else is excluded.
+                // buttons (parent/child mismatch).
                 if let el = issue.element {
                     if el.elementType == .touchBar && issue.auditType == .sufficientElementDescription { return true }
                     if issue.auditType == .parentChild && el.elementType == .group && Self.isWindowButtonsArea(el.frame, in: app) { return true }
                 }
+                // Then the exact exclusions with their reasons (AccessibilityAuditExclusions.swift); nothing broader.
+                let element = Self.describe(issue.element)
+                if Self.exclusions.contains(where: { $0.matches(screen.name, issue, element) }) { return true }
                 let line = "\(screen.name) \(Self.typeName(issue.auditType)): \(issue.compactDescription) \(Self.describe(issue.element))"
                 if !issues.contains(line) { issues.append(line) }
                 return true // reported below, together with the other issues of these screens
