@@ -47,7 +47,11 @@ backend at 6142988. 2026-12-14 (spaces): `DevServerSpacesTests` **passed** (2.8 
 
 ```sh
 scripts/build-app.sh release          # build, sandbox entitlements, ad-hoc sign, verify, zip
-scripts/check-environment.sh "build/Todelora Dev.app"   # DEV only: no production endpoints
+scripts/check-environment.sh "build/Todelora Dev.app"   # DEV: no production endpoints or key
+# PROD (D-041, owner's bundle id): TODELORA_ENVIRONMENT=prod PROD_BUNDLE_ID=… scripts/build-app.sh release
+#   && scripts/check-environment.sh build/Todelora.app prod      # no Dev endpoints or key; prod sources and key present
+# Kit environment tests compiled for prod:
+#   (cd HeyGendaKit && swift test --scratch-path .build-prod -Xswiftc -DTODELORA_PROD --filter 'EnvironmentSelection|BuildEnvironment')
 scripts/screenshots.sh                # runs the app on fixtures for every screen and theme
 ```
 

@@ -13,6 +13,7 @@ xcuserdata/
 
 # Swift Package Manager
 .build/
+.build-prod/
 .swiftpm/
 Packages/
 

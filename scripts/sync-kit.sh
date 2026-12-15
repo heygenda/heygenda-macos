@@ -4,5 +4,5 @@
 set -eu
 cd "$(dirname "$0")/.."
 DEST="${1:-../ios}/HeyGendaKit"
-rsync -a --delete --exclude .build --exclude .swiftpm --exclude Package.resolved HeyGendaKit/ "$DEST/"
+rsync -a --delete --exclude .build --exclude .build-prod --exclude .swiftpm --exclude Package.resolved HeyGendaKit/ "$DEST/"
 echo "Mirrored HeyGendaKit to $DEST ($(scripts/kit-hash.sh))"
