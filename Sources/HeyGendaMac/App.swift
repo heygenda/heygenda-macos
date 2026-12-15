@@ -103,8 +103,13 @@ struct HeyGendaMacApp: App {
             model = AppModel(root: root, environment: .current(platform: "macos"), secrets: MemorySecrets(), prefs: prefs)
             contacts = FixtureContacts([])
         } else {
-            let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Alondra1 Dev")
-            model = AppModel(root: support, environment: .current(platform: "macos"), secrets: KeychainSecrets(service: "com.alondra1.mac.dev"))
+            // DEV keeps the folder and keychain service of existing installs; prod (D-041) uses its own bundle
+            // identifier (the owner's choice, scripts/build-app.sh) and its own folder in its own sandbox container.
+            let environment = BuildEnvironment.current(platform: "macos")
+            let prod = environment.name == "prod"
+            let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(prod ? "Todelora" : "Alondra1 Dev")
+            let service = prod ? (Bundle.main.bundleIdentifier ?? "com.alondra1.mac.dev") : "com.alondra1.mac.dev"
+            model = AppModel(root: support, environment: environment, secrets: KeychainSecrets(service: service))
             contacts = AppleContacts()
         }
         if let t = options.theme { model.theme = t }

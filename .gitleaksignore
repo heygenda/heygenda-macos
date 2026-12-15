@@ -1,3 +1,6 @@
 # Reviewed false positives in history (no credentials): API host names in tests.
 # Format: commit:file:rule:line. New findings still fail the scan.
 7af97f77644631e491df99cb679f7e09c384f707:HeyGendaKit/Tests/HeyGendaKitTests/DiscoveryHostTests.swift:generic-api-key:9
+# Reviewed false positive: the production discovery public key (Ed25519, public, infra discovery/trust/prod.json) in tests.
+6554caf4ae90e00edeaedcaacfcfa5091f5ce46b:HeyGendaKit/Tests/HeyGendaKitTests/EnvironmentSelectionTests.swift:generic-api-key:44
+6554caf4ae90e00edeaedcaacfcfa5091f5ce46b:HeyGendaKit/Tests/HeyGendaKitTests/EnvironmentSelectionTests.swift:generic-api-key:8

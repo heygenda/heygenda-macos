@@ -111,7 +111,8 @@ struct MacShell: View {
                 // Compact chrome shows the lowercase two-tone wordmark only (D-046); the leaves are the Dock icon,
                 // the welcome and About.
                 Wordmark()
-                if !LaunchOptions.current.store {
+                // The Dev badge marks the DEV app only: never in production (D-041) or in store screenshots.
+                if !LaunchOptions.current.store && model.environment.name == "dev" {
                     Text("Dev").font(.app(.caption)).fixedSize().padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(p.selected)).foregroundStyle(p.accent)
                         .accessibilityLabel("Development version")

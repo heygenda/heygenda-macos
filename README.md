@@ -21,6 +21,9 @@ Implemented and tested: see [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md) (parity w
 [docs/DELIVERY-NOTES.md](docs/DELIVERY-NOTES.md) (evidence, gaps and blockers). Mail, mail rules and provider accounts
 are not available on Apple yet (owner decision required).
 
+Production build (D-041, `todelora.com`): see [docs/DEV-SETUP.md](docs/DEV-SETUP.md#production-build-d-041); the
+bundle identifier, signing and publishing are the owner's.
+
 ## Quick start
 
 ```sh
