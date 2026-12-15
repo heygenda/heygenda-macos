@@ -82,6 +82,7 @@ struct HeyGendaMacApp: App {
     let contacts: ContactsSource
 
     init() {
+        AppTypeface.register() // bundled Manrope, process scope, before the first view (D-046)
         let options = LaunchOptions.current
         let model: AppModel
         if options.fixtures {
@@ -128,6 +129,7 @@ struct HeyGendaMacApp: App {
             }
             .environment(model)
             .environment(shell)
+            .font(.app(.body))
             .frame(minWidth: 960, minHeight: 600)
             .onOpenURL { AppDelegate.open($0) }
             .background(WindowConfigurator(size: LaunchOptions.current.screenshot != nil ? LaunchOptions.current.size : nil))
@@ -138,6 +140,7 @@ struct HeyGendaMacApp: App {
 
         Settings {
             SettingsView(compact: false)
+                .font(.app(.body))
                 .environment(model)
                 .environment(\.palette, model.palette)
                 .preferredColorScheme(model.theme.colorScheme)
