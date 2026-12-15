@@ -127,6 +127,18 @@ is sold. Details: [FEATURE-MAP.md](FEATURE-MAP.md) CLOUD-STORE-01.
   binds it to the account and space, and takes App Store Server Notifications V2 (renewal, refund, revocation). Until it
   exists `ServerStoreVerifier` reports not ready and no purchase is offered.
 
+## Production build configuration (2026-12-15, AL1-SPEC-0022 Native, D-041)
+
+- `TODELORA_ENVIRONMENT=prod PROD_BUNDLE_ID=<owner's id> scripts/build-app.sh` builds `build/Todelora.app` with
+  `HeyGendaEnvironment=prod` and `-DTODELORA_PROD`: prod signer `prod-2026-1`, discovery `config.todelora.com` /
+  `config2.todelora.com`, website and legal links on `todelora.com`. Without `PROD_BUNDLE_ID` the script stops; there
+  is no default (AL1-SPEC-0028 R06). `scripts/check-environment.sh <app> prod` checks the binary has no Dev endpoint
+  or key; `… dev` checks the reverse (run on every CI build).
+- The DEV app (`com.alondra1.mac.dev`, "Todelora Dev") is unchanged. The StoreKit sandbox switch and
+  `HEYGENDA_API_BASE_URL` are DEV-only.
+- Owner inputs, not in this repository: the production bundle identifier, Developer ID signing and notarisation, the
+  Mac App Store listing and submission (D-024).
+
 ## Evidence
 
 | Check | Result | Where |
