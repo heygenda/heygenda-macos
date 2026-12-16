@@ -139,6 +139,19 @@ is sold. Details: [FEATURE-MAP.md](FEATURE-MAP.md) CLOUD-STORE-01.
 - Owner inputs, not in this repository: the production bundle identifier, Developer ID signing and notarisation, the
   Mac App Store listing and submission (D-024).
 
+## Accessibility audits (2026-12-15, SET-ACC-01)
+
+- Each task is one VoiceOver element: the title, then its details (list, due date, repeats, reminders, steps, tags,
+  importance, completion); Complete and importance are named actions, the default action opens the task.
+- Sort/Show and the Planned list and tag filters are native pickers; list counts use text-muted; Settings texts use
+  the text tokens; `appFont` is sized relative to the text style.
+- CI runs every Apple audit type and fails on any finding that is not an exact exclusion
+  (`UITests/AccessibilityAuditExclusions.swift`, owner decision 2026-12-15). Each exclusion names the screen, audit
+  type and element with its reason: drawn by the system, a false clipped-text reading checked against a screenshot,
+  or a contrast reading on token pairs that pass (strategy GAP-117). The audit's readings vary between runs; new
+  ones are added only under the same rules.
+- Not done: a recorded VoiceOver pass by a person (BL-070).
+
 ## Evidence
 
 | Check | Result | Where |
